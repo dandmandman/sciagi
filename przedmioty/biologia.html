@@ -1,20 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-    <link rel="stylesheet" href="/style.css">
-</head>
-<body>
+    <link rel="stylesheet" href="/sciagi//style.css" />
+  </head>
+  <body>
     <header>
-        <h1>Biologia</h1>
+      <h1>Biologia</h1>
     </header>
     <main>
-        <details class="toggle-box">
-            <summary class="btn">Dzial 2</summary>
-            <p class="dzial2">-</p>
-        </details>
+      <div class="toggle-box">
+        <button
+          type="button"
+          class="btn"
+          aria-expanded="false"
+          aria-controls="dzial2"
+        >
+          Dzial 2
+        </button>
+        <p class="dzial2" id="dzial2" hidden>-</p>
+      </div>
     </main>
-</body>
+    <script>
+      const button = document.querySelector(".btn");
+      const content = document.getElementById("dzial2");
+
+      button.addEventListener("click", () => {
+        content.hidden = !content.hidden;
+        button.setAttribute("aria-expanded", String(!content.hidden));
+      });
+    </script>
+  </body>
 </html>
